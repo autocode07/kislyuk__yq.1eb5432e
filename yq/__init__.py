@@ -20,10 +20,16 @@ from .dumper import get_dumper
 from .version import __version__  # noqa
 
 class JSONDateTimeEncoder(json.JSONEncoder):
+
     def default(self, o):
-        if isinstance(o, (datetime, date, time)):
+        """TODO: Implement this function"""
+        if isinstance(o, datetime):
             return o.isoformat()
-        return json.JSONEncoder.default(self, o)
+        elif isinstance(o, date):
+            return o.isoformat()
+        elif isinstance(o, time):
+            return o.isoformat()
+        return super(JSONDateTimeEncoder, self).default(o)
 
 def decode_docs(jq_output, json_decoder):
     while jq_output:
