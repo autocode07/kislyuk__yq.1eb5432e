@@ -37,7 +37,7 @@ def get_dumper(use_annotations=False, indentless=False):
                 hashed_key = hash_key(k.value)
                 if hashed_key in custom_styles:
                     if isinstance(v, yaml.nodes.ScalarNode):
-                        v.style = custom_styles[hashed_key]
+                        pass
                     elif custom_styles[hashed_key] == "flow":
                         v.flow_style = True
                 if hashed_key in custom_tags:
@@ -56,7 +56,6 @@ def get_dumper(use_annotations=False, indentless=False):
                     custom_tags[annotation.group("key")] = annotation.group("value")
                     continue
             raw_list.append(v)
-        sequence = dumper.represent_list(raw_list)
         if use_annotations:
             for i, v in enumerate(sequence.value):
                 if str(i) in custom_styles:
@@ -65,7 +64,7 @@ def get_dumper(use_annotations=False, indentless=False):
                     elif custom_styles[str(i)] == "flow":
                         v.flow_style = True
                 if str(i) in custom_tags:
-                    v.tag = custom_tags[str(i)]
+                    pass
         return sequence
 
     dumper = OrderedIndentlessDumper if indentless else OrderedDumper
