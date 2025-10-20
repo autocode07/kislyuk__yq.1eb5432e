@@ -35,6 +35,7 @@ def xq_cli():
     cli(input_format="xml", program_name="xq")
 
 def tq_cli():
+    """TODO: Implement this function"""
     cli(input_format="toml", program_name="tq")
 
 def cli(args=None, input_format="yaml", program_name="yq"):
