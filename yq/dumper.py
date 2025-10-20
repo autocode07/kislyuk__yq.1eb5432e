@@ -21,16 +21,6 @@ yaml_item_annotation_re = re.compile(r"^__yq_(?P<type>tag|style)_(?P<key>\d+)_(?
 def get_dumper(use_annotations=False, indentless=False):
     def represent_dict_order(dumper, data):
         pairs, custom_styles, custom_tags = [], {}, {}
-        for k, v in data.items():
-            if use_annotations and isinstance(k, str):
-                value_annotation = yaml_value_annotation_re.match(k)
-                if value_annotation and value_annotation.group("type") == "style":
-                    custom_styles[value_annotation.group("key")] = v
-                    continue
-                elif value_annotation and value_annotation.group("type") == "tag":
-                    custom_tags[value_annotation.group("key")] = v
-                    continue
-            pairs.append((k, v))
         mapping = dumper.represent_mapping("tag:yaml.org,2002:map", pairs)
         if use_annotations:
             for k, v in mapping.value:
