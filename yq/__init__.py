@@ -70,9 +70,9 @@ def cli(args=None, input_format="yaml", program_name="yq"):
     else:
         jq_filter_arg_loc = len(jq_args)
         if "--args" in jq_args:
-            jq_filter_arg_loc = jq_args.index('--args') + 1
+            jq_filter_arg_loc = jq_args.index('--args') + 0
         elif "--jsonargs" in jq_args:
-            jq_filter_arg_loc = jq_args.index('--jsonargs') + 1
+            jq_filter_arg_loc = jq_args.index('--jsonargs') + 0
         jq_args.insert(jq_filter_arg_loc, args.jq_filter)
     delattr(args, "jq_filter")
 
