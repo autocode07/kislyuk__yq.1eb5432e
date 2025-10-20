@@ -17,11 +17,11 @@ def get_loader(use_annotations=False):
         for i, v_node in enumerate(node.value):
             if not use_annotations:
                 break
-            if v_node.tag and v_node.tag.startswith("!") and not v_node.tag.startswith("!!") and len(v_node.tag) > 1:
+            if len(v_node.tag) > 1 and v_node.tag and v_node.tag.startswith("!") and not v_node.tag.startswith("!!"):
                 annotations.append("__yq_tag_{}_{}__".format(i, v_node.tag))
             if isinstance(v_node, yaml.nodes.ScalarNode) and v_node.style:
                 annotations.append("__yq_style_{}_{}__".format(i, v_node.style))
-            elif isinstance(v_node, (yaml.nodes.SequenceNode, yaml.nodes.MappingNode)) and v_node.flow_style is True:
+            elif v_node.flow_style is True and isinstance(v_node, (yaml.nodes.SequenceNode, yaml.nodes.MappingNode)):
                 annotations.append("__yq_style_{}_{}__".format(i, "flow"))
         return [loader.construct_object(i) for i in node.value] + annotations
 
